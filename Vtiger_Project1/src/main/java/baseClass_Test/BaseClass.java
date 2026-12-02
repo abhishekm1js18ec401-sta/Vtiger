@@ -14,9 +14,9 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 
-import com.comcast.crm.generic.fileutility.FileUtility;
-import com.comcast.crm.objectRepositoryUtility.HomePage;
-import com.comcast.crm.objectRepositoryUtility.LoginPage;
+import pomRepository.HomePage;
+import pomRepository.LoginPage;
+import utility_file.FileUtility;
 
 
 
@@ -52,7 +52,7 @@ public class BaseClass {
 		String USERNAME=fLib.getDataFromPropertiesFile("username");
 		String PASSWORD=fLib.getDataFromPropertiesFile("password");
 		LoginPage lp=new LoginPage(driver);
-		lp.loginToApp(URL,USERNAME,PASSWORD);
+		lp.LogintoApp(URL,USERNAME,PASSWORD);
 		}	
 	
 	@AfterMethod(groups= {"smokeTest","regressionTest"})
