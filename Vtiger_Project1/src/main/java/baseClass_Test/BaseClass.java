@@ -1,9 +1,6 @@
 package baseClass_Test;
 
-
-
-
-import org.openqa.selenium.WebDriver; 
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -14,67 +11,69 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 
-import pomRepository.HomePage;
-import pomRepository.LoginPage;
 import utility_file.FileUtility;
 
-
-
 public class BaseClass {
-	public  WebDriver driver=null;
-	public	FileUtility fLib=new FileUtility();
-	
-	@BeforeSuite(groups= {"smokeTest","regressionTest"})
-	public void configBS() 
-	{
-		System.out.println("Report Config");
-		
-	}
-	
-	@BeforeClass(groups= {"smokeTest","regressionTest"})
-	public void configBC() throws Throwable
-	{
-		System.out.println("Launch a Browser");
-		   String BROWSER=fLib.getDataFromPropertiesFile("browser");		    
-			    if(BROWSER.equalsIgnoreCase("chrome")) {
-			    	driver=new ChromeDriver();
-			    }else if(BROWSER.equalsIgnoreCase("firefox")) {
-			    	driver=new FirefoxDriver();
-			    }else if(BROWSER.equalsIgnoreCase("edge")) {
-			    	driver=new EdgeDriver();	
-	            }
-	}
-	
-	@BeforeMethod(groups= {"smokeTest","regressionTest"})
-	public void configBM() throws Throwable {
-		System.out.println("Login To Application");
-		String URL=fLib.getDataFromPropertiesFile("url");
-		String USERNAME=fLib.getDataFromPropertiesFile("username");
-		String PASSWORD=fLib.getDataFromPropertiesFile("password");
-		LoginPage lp=new LoginPage(driver);
-		lp.LogintoApp(URL,USERNAME,PASSWORD);
-		}	
-	
-	@AfterMethod(groups= {"smokeTest","regressionTest"})
-	public void configAM() {
-		System.out.println("Logout To Application");
-		HomePage hp=new HomePage(driver);
-		hp.logout();
-		}
-	
-	@AfterClass(groups= {"smokeTest","regressionTest"})
-	public void configAC()
-	{
-		System.out.println("Close the Browser");
-		driver.quit();
-	}
-	
-	@AfterSuite(groups= {"smokeTest","regressionTest"})
-	public void configAS()
-	{
-		System.out.println("Close DB, Report backUP");
-		
-	}
-	
+
+    public WebDriver driver = null;
+    public FileUtility fLib = new FileUtility();
+
+    @BeforeSuite
+    public void configBS() {
+        System.out.println("Report Configuration");
+    }
+
+    @BeforeClass
+    public void configBC() throws Throwable {
+
+        String BROWSER = fLib.getDataFromPropertiesFile("browser");
+
+        if (BROWSER.equalsIgnoreCase("chrome")) {
+            driver = new ChromeDriver();
+        } 
+        else if (BROWSER.equalsIgnoreCase("firefox")) {
+            driver = new FirefoxDriver();
+        } 
+        else if (BROWSER.equalsIgnoreCase("edge")) {
+            driver = new EdgeDriver();
+        }
+        else {
+            throw new RuntimeException("Invalid browser: " + BROWSER);
+        }
+
+        driver.manage().window().maximize();
+
+        String URL = fLib.getDataFromPropertiesFile("url");
+        driver.get(URL);
+    }
+
+
+    @BeforeMethod
+    public void configBM() throws Throwable {
+
+    String URL = fLib.getDataFromPropertiesFile("url");
+
+    // Reopen login page before every test
+    driver.get(URL);
+
+    System.out.println("Login Test Started");
 }
 
+
+    @AfterMethod
+    public void configAM() {
+        System.out.println("Login Test Completed");
+    }
+
+    @AfterClass
+    public void configAC() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+
+    @AfterSuite
+    public void configAS() {
+        System.out.println("Report Backup");
+    }
+}
